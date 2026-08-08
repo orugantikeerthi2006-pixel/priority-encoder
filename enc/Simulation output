@@ -1,0 +1,15 @@
+```text
+Time = 0 | Input = 00000000 | Output = 000 | Valid = 0
+Time = 10000 | Input = 00000001 | Output = 000 | Valid = 1
+Time = 20000 | Input = 00000010 | Output = 001 | Valid = 1
+Time = 30000 | Input = 00001000 | Output = 011 | Valid = 1
+Time = 40000 | Input = 00100000 | Output = 101 | Valid = 1
+Time = 50000 | Input = 10000000 | Output = 111 | Valid = 1
+Time = 60000 | Input = 10100100 | Output = 111 | Valid = 1
+Time = 70000 | Input = 01101001 | Output = 110 | Valid = 1
+Time = 80000 | Input = 00011011 | Output = 100 | Valid = 1
+Time = 90000 | Input = 11111111 | Output = 111 | Valid = 1
+--------------------------------------------------
+Simulation completed successfully.
+-------------
+

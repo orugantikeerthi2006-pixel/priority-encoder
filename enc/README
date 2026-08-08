@@ -1,0 +1,218 @@
+# 8-to-3 Priority Encoder
+
+## Overview
+
+This project implements an **8-to-3 Priority Encoder** using Verilog HDL.
+
+A priority encoder converts multiple input signals into a binary code representing the position of the highest-priority active input.
+
+In this design:
+
+* There are 8 input signals: `in[7:0]`
+* There are 3 output signals: `out[2:0]`
+* Input `in[7]` has the highest priority.
+* Input `in[0]` has the lowest priority.
+* A `valid` output indicates whether at least one input is active.
+
+## Block Diagram
+
+```text
+              +-----------------------+
+ in[7] ------>|                       |
+ in[6] ------>|                       |
+ in[5] ------>|                       |
+ in[4] ------>|                       |
+ in[3] ------>|    8-to-3 Priority    |----> out[2:0]
+ in[2] ------>|       Encoder         |
+ in[1] ------>|                       |----> valid
+ in[0] ------>|                       |
+              +-----------------------+
+```
+
+## Priority Table
+
+| Input    | Output | Valid |
+| -------- | ------ | ----- |
+| 00000000 | 000    | 0     |
+| 00000001 | 000    | 1     |
+| 00000010 | 001    | 1     |
+| 00000100 | 010    | 1     |
+| 00001000 | 011    | 1     |
+| 00010000 | 100    | 1     |
+| 00100000 | 101    | 1     |
+| 01000000 | 110    | 1     |
+| 10000000 | 111    | 1     |
+
+When multiple inputs are high, the highest-numbered input has priority.
+
+For example:
+
+```text
+Input  = 10100100
+          ^
+          |
+       bit 7 is highest priority
+
+Output = 111
+Valid  = 1
+```
+
+## Design Description
+
+The priority encoder is implemented using an `if-else if` structure.
+
+The encoder checks the inputs from `in[7]` down to `in[0]`.
+
+```verilog
+if (in[7])
+    out = 3'b111;
+else if (in[6])
+    out = 3'b110;
+...
+else if (in[0])
+    out = 3'b000;
+```
+
+Because the conditions are evaluated in order, the first detected `1` is selected as the highest-priority input.
+
+If all inputs are `0`, the `valid` signal becomes `0`.
+
+## Files
+
+```text
+priority-encoder/
+│
+├── src/
+│   └── priority_encoder.v
+│
+├── tb/
+│   └── priority_encoder_tb.v
+│
+├── sim/
+│   └── simulation_output.txt
+│
+└── README.md
+```
+
+### `src/priority_encoder.v`
+
+Contains the RTL implementation of the 8-to-3 priority encoder.
+
+### `tb/priority_encoder_tb.v`
+
+Contains the Verilog testbench used to verify the design.
+
+### `sim/simulation_output.txt`
+
+Contains the expected console output from simulation.
+
+## Simulation
+
+The design can be simulated using tools such as:
+
+* Icarus Verilog
+* GTKWave
+* ModelSim
+* Questa
+* Vivado Simulator
+
+### Using Icarus Verilog
+
+Compile the RTL and testbench:
+
+```bash
+iverilog -o priority_encoder_sim \
+    src/priority_encoder.v \
+    tb/priority_encoder_tb.v
+```
+
+Run the simulation:
+
+```bash
+vvp priority_encoder_sim
+```
+
+Expected output:
+
+```text
+Time = 0 | Input = 00000000 | Output = 000 | Valid = 0
+Time = 10000 | Input = 00000001 | Output = 000 | Valid = 1
+Time = 20000 | Input = 00000010 | Output = 001 | Valid = 1
+Time = 30000 | Input = 00001000 | Output = 011 | Valid = 1
+Time = 40000 | Input = 00100000 | Output = 101 | Valid = 1
+Time = 50000 | Input = 10000000 | Output = 111 | Valid = 1
+Time = 60000 | Input = 10100100 | Output = 111 | Valid = 1
+Time = 70000 | Input = 01101001 | Output = 110 | Valid = 1
+Time = 80000 | Input = 00011011 | Output = 100 | Valid = 1
+Time = 90000 | Input = 11111111 | Output = 111 | Valid = 1
+
+--------------------------------------------------
+Simulation completed successfully.
+--------------------------------------------------
+```
+
+## Verification
+
+The testbench verifies:
+
+1. No input is active.
+2. Each individual input is active.
+3. Multiple inputs are active.
+4. The highest-priority input is selected.
+5. All inputs are active.
+
+### Example
+
+For:
+
+```text
+in = 01101001
+```
+
+The active inputs are:
+
+```text
+bit 6 = 1
+bit 5 = 1
+bit 3 = 1
+bit 0 = 1
+```
+
+Since bit 6 has the highest priority:
+
+```text
+out = 110
+valid = 1
+```
+
+## Applications
+
+Priority encoders are commonly used in:
+
+* Interrupt controllers
+* CPU control logic
+* Arbitration circuits
+* Data routing
+* Digital communication systems
+* Keyboard encoding
+* Resource allocation circuits
+
+## Future Improvements
+
+Possible extensions to this project include:
+
+* 16-to-4 priority encoder
+* Parameterized priority encoder
+* SystemVerilog implementation
+* Randomized testbench
+* Functional coverage
+* FPGA implementation
+* Waveform generation using GTKWave
+
+## Author
+
+**Your Name**
+
+## License
+
+This project is intended for educational and academic purposes.
